@@ -1,0 +1,688 @@
+/**
+ * Custom overrides for quiz answer styling
+ */
+
+/* Hide radio inputs in enforce hint mode */
+body.enforceHint input.wpProQuiz_questionInput {
+    display: none !important;
+}
+
+/* Override LearnDash quiz review navigation - fix horizontal scroll */
+.wpProQuiz_reviewQuestion {
+    overflow: visible !important;
+}
+
+.wpProQuiz_reviewQuestion ol {
+    white-space: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    padding: 5px 10px !important; /* Better padding for scrollbar */
+}
+
+/* Hide navigation arrows and legend - Updated to allow legend for enforce hint */
+body.richSidebar #wpProQuiz_content_container .wpProQuiz_content .wpProQuiz_reviewLegend,
+body #wpProQuiz_content_container .wpProQuiz_content .wpProQuiz_reviewButtons {
+    display: none !important;
+}
+
+/* Hide default hint button in all cases */
+/* Hide hint button with multiple specific selectors */
+.wpProQuiz_TipButton,
+input[name="tip"],
+input.wpProQuiz_TipButton,
+.wpProQuiz_QuestionButton[value="רמז"],
+.wpProQuiz_QuestionButton[type="button"][name="tip"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    height: 0 !important;
+    width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    position: absolute !important;
+    clip: rect(0, 0, 0, 0) !important;
+    pointer-events: none !important;
+}
+
+/* Style for custom hint message */
+.lilac-hint-message {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 15px !important;
+    text-align: center !important;
+    padding: 15px !important;
+    margin: 15px 0 !important;
+    flex-wrap: wrap !important;
+}
+
+/* Style for the hint button */
+.lilac-hint-message .lilac-force-hint {
+    display: inline-block !important;
+    white-space: nowrap !important;
+    margin: 5px 0 !important;
+}
+
+/* Style for text inside hint message */
+.lilac-hint-message > span {
+    margin: 0 5px !important;
+}
+
+/* Ensure error icon is properly aligned */
+.lilac-hint-message > span:first-child {
+    display: inline-flex !important;
+    align-items: center !important;
+}
+
+/* Hide Back button when enforceHint is active */
+body.enforceHint input.wpProQuiz_button[value="חזרה"] {
+    display: none !important;
+}
+
+/* Hide default incorrect answer message */
+.wpProQuiz_incorrect {
+    display: none !important;
+}
+
+/* Hide question numbers in sidebar when richSidebar is active (but not enforce hint) */
+body.richSidebar:not(.enforceHint) .wpProQuiz_reviewQuestion ol,
+body.richSidebar:not(.enforceHint) .wpProQuiz_reviewQuestion li {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Fix review question numbers clipping/cutoff */
+.wpProQuiz_reviewQuestion li {
+    line-height: 1.8 !important;
+    padding: 6px 8px !important;
+    min-height: 36px !important;
+    vertical-align: middle !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Additional fix for the review navigation container */
+.wpProQuiz_reviewDiv {
+    padding: 12px 0 !important;
+    min-height: 60px !important;
+}
+
+.wpProQuiz_reviewQuestion {
+    padding: 8px 0 !important;
+    min-height: 50px !important;
+}
+
+.wpProQuiz_reviewQuestion ol {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+}
+
+/* Hide question numbers only for rich sidebar, not enforce hint */
+body.richSidebar:not(.enforceHint) .wpProQuiz_reviewQuestion {
+    display: none !important;
+}
+
+/**
+ * Hide quiz review legend and all navigation arrows
+ */
+/* Hide the review legend only for rich sidebar quizzes */
+body.richSidebar .wpProQuiz_reviewLegend,
+body.richSidebar div.wpProQuiz_reviewLegend,
+body.richSidebar .learndash-quiz-review-legend,
+body.richSidebar .wpProQuiz_reviewDiv .wpProQuiz_reviewLegend {
+    display: none !important;
+}
+
+/* Hide all navigation buttons and arrows but allow wpProQuiz_reviewQuestion for enforce hint */
+.wpProQuiz_reviewButtons,
+.wpProQuiz_reviewDiv .wpProQuiz_reviewButtons,
+body .wpProQuiz_reviewDiv button,
+body .wpProQuiz_reviewDiv input[type="button"],
+body:not(.enforceHint) .wpProQuiz_reviewDiv > div:not(.wpProQuiz_reviewQuestion),
+.wpProQuiz_reviewDiv #quiz_continue_link,
+.wpProQuiz_reviewDiv a.wpProQuiz_button {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    height: 0 !important;
+    width: 0 !important;
+    position: absolute !important;
+    pointer-events: none !important;
+}
+
+/* Hide specific navigation arrows that could be added dynamically */
+.wpProQuiz_reviewDiv::before,
+.wpProQuiz_reviewDiv::after,
+.wpProQuiz_reviewQuestion::before,
+.wpProQuiz_reviewQuestion::after {
+    display: none !important;
+    content: none !important;
+}
+
+
+.wpProQuiz_button.wpProQuiz_QuestionButton{
+display: none;
+}
+.wpProQuiz_response {
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Base styles for all answer items */
+.wpProQuiz_questionListItem {
+    background-color: transparent !important;
+    color: inherit !important;
+    border-color: #e2e7ed !important;
+    margin-bottom: 8px !important;
+}
+
+/* Style for selected answer */
+.wpProQuiz_questionListItem input[type="radio"]:checked + label {
+    border-color: #2196F3 !important;
+    background-color: #f8f9fa !important;
+}
+
+
+
+
+/* Disabled state for answered questions */
+.wpProQuiz_questionListItem[style*="opacity: 0.7"] {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    cursor: default !important;
+}
+
+/* Enforce Hint Styles */
+.quiz-enforce-hint .wpProQuiz_button[name="next"],
+.quiz-enforce-hint input[name="next"],
+.quiz-enforce-hint .wpProQuiz_QuestionButton[value*="Next"],
+.quiz-enforce-hint .wpProQuiz_QuestionButton[value*="next"],
+.quiz-enforce-hint .wpProQuiz_QuestionButton[value*="הבא"] {
+    display: none !important;
+}
+
+.quiz-enforce-hint .learndash-wrapper .wpProQuiz_content .wpProQuiz_questionListItem:not(.ld-sortable__item).wpProQuiz_answerCorrectIncomplete label {
+    background: initial !important;
+    border-color: #e2e7ed !important;
+}
+
+.quiz-enforce-hint .ld-quiz-question-item__status,
+.quiz-enforce-hint .wpProQuiz_answerCorrectIncomplete,
+.quiz-enforce-hint .wpProQuiz_answerCorrect,
+.quiz-enforce-hint .wpProQuiz_answerIncorrect {
+    pointer-events: auto !important;
+    cursor: default !important;
+    opacity: 1 !important;
+    border: none !important;
+    background: none !important;
+}
+
+.quiz-enforce-hint .ld-quiz-question-item__status--correct,
+.quiz-enforce-hint .ld-quiz-question-item__status--incorrect,
+.quiz-enforce-hint .ld-quiz-question-item__status--missed,
+.quiz-enforce-hint span.ld-quiz-question-item__status--missed {
+    display: none !important;
+}
+
+/* Label styling */
+.wpProQuiz_questionListItem label {
+    display: inline-block !important;
+    align-items: center;
+    border: 2px solid #e2e7ed;
+    border-radius: 6px;
+    padding: 1em;
+    width: 100%;
+    margin: 0 !important;
+    transition: border-color 0.2s ease;
+}
+
+/* Remove any background colors from answer states - force neutral base */
+.wpProQuiz_questionListItem.wpProQuiz_answerCorrectIncomplete,
+.wpProQuiz_questionListItem.wpProQuiz_answerCorrect,
+.wpProQuiz_questionListItem.wpProQuiz_answerIncorrect {
+    background-color: transparent !important;
+}
+
+/* Override LearnDash's default red styling for incorrect answers */
+.learndash-wrapper .wpProQuiz_content .wpProQuiz_questionListItem.wpProQuiz_answerIncorrect label,
+.wpProQuiz_questionListItem.wpProQuiz_answerIncorrect label {
+    background-color: transparent !important;
+    border-color: #e2e7ed !important;
+    color: inherit !important;
+}
+
+/* Allow review legend for enforce hint quizzes but keep navigation restricted */
+body.enforceHint .wpProQuiz_reviewLegend {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Allow question numbers to be visible for enforce hint quizzes */
+body.enforceHint .wpProQuiz_reviewQuestion {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+}
+
+body.enforceHint .wpProQuiz_reviewQuestion ol {
+    display: block !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* ====================================
+   PROTECT LILAC SUCCESS MESSAGES
+   ==================================== */
+
+/* Ensure lilac correct answer messages are always visible and properly styled */
+.lilac-correct-answer-message {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: static !important;
+    pointer-events: auto !important;
+    background-color: rgb(232, 245, 233) !important;
+    border: 1px solid rgb(76, 175, 80) !important;
+    border-radius: 4px !important;
+    padding: 10px 15px !important;
+    margin: 15px 0px !important;
+    text-align: right !important;
+    font-size: 16px !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    direction: rtl !important;
+    z-index: 1000 !important;
+}
+
+/* Protect the success message button */
+.lilac-correct-answer-message .lilac-force-next {
+    display: inline-block !important;
+    visibility: visible !important;
+    background-color: rgb(46, 89, 217) !important;
+    color: white !important;
+    font-weight: bold !important;
+    border: 2px solid rgb(24, 53, 155) !important;
+    border-radius: 4px !important;
+    padding: 8px 24px !important;
+    cursor: pointer !important;
+    font-size: 16px !important;
+    margin-right: 10px !important;
+    box-shadow: rgba(0, 0, 0, 0.2) 0px 3px 5px !important;
+    pointer-events: auto !important;
+}
+
+/* Protect success message text */
+.lilac-correct-answer-message span {
+    display: inline !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* ====================================
+   CLASS-BASED ANSWER STYLING
+   ==================================== */
+
+/* Correct answer styling - green background */
+.learndash-wrapper .wpProQuiz_content .wpProQuiz_questionListItem.lilac-correct-answer label,
+.wpProQuiz_content .wpProQuiz_questionListItem.lilac-correct-answer label,
+.wpProQuiz_questionListItem.lilac-correct-answer label.is-selected,
+.wpProQuiz_questionListItem.lilac-correct-answer label {
+    background-color: #d4edda !important;
+    border: 2px solid #28a745 !important;
+    color: #155724 !important;
+    opacity: 1 !important;
+}
+
+/* Ultra-specific selector for post-hint correct answers - override enforce-hint styles */
+.quiz-enforce-hint .learndash-wrapper .wpProQuiz_content .wpProQuiz_questionListItem:not(.ld-sortable__item).wpProQuiz_answerCorrectIncomplete.lilac-correct-answer label,
+.quiz-enforce-hint .learndash-wrapper .wpProQuiz_content .wpProQuiz_questionListItem.wpProQuiz_answerCorrectIncomplete.lilac-correct-answer label,
+.wpProQuiz_content .wpProQuiz_questionListItem.wpProQuiz_answerCorrectIncomplete.lilac-correct-answer label.is-selected,
+.wpProQuiz_content .wpProQuiz_questionListItem.wpProQuiz_answerCorrectIncomplete.lilac-correct-answer label,
+.wpProQuiz_questionListItem.wpProQuiz_answerCorrectIncomplete.is-selected.lilac-correct-answer label {
+    background-color: #d4edda !important;
+    background: #d4edda !important;
+    border: 2px solid #28a745 !important;
+    color: #155724 !important;
+    opacity: 1 !important;
+}
+
+/* Wrong answer styling - neutral/faded only, no red */
+.lilac-wrong-answer label {
+    opacity: 0.6 !important;
+    background-color: #f8f9fa !important;
+    border: 2px solid #e2e7ed !important;
+    color: #6c757d !important;
+}
+
+/* Disabled option styling */
+.lilac-disabled-option label {
+    pointer-events: none !important;
+    cursor: not-allowed !important;
+}
+
+/* Processing indicator styling */
+.lilac-processing {
+    display: inline-block;
+    margin-left: 8px;
+    opacity: 0.7;
+    font-size: 12px;
+    transition: transform 0.1s ease;
+    color: #6c757d;
+}
+
+/* Selection feedback styling */
+.wpProQuiz_questionListItem label {
+    transition: all 0.15s ease;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.wpProQuiz_questionListItem label:hover {
+    transform: scale(1.01);
+}
+
+/* HORIZONTAL SCROLLBAR ELIMINATION - TARGETED FIX */
+
+/* Force main containers to never show horizontal scrollbars */
+html, body {
+    overflow-x: hidden !important;
+}
+
+/* Hide scrollbars on main page containers */
+.site-main, #primary, main {
+    overflow-x: hidden !important;
+}
+
+/* Main containers - absolute width control */
+.wpProQuiz_content,
+.quiz-container,
+.quiz-content,
+.lilac-enhanced-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+}
+
+/* Quiz elements - force containment */
+.wpProQuiz_quiz,
+.wpProQuiz_list,
+.wpProQuiz_listItem,
+.wpProQuiz_question,
+.wpProQuiz_questionList {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+}
+
+/* Question items - eliminate the 808.9px overflow */
+.wpProQuiz_questionListItem {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+    margin: 5px 0 !important;
+    padding: 0 !important;
+    /* Force static positioning to prevent width calculation issues */
+    position: static !important;
+    left: 0 !important;
+    right: 0 !important;
+}
+
+/* Labels - the main source of overflow */
+.wpProQuiz_questionListItem label {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 12px 15px !important;
+    margin: 0 !important;
+    display: block !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    white-space: normal !important;
+    overflow: hidden !important;
+    /* Critical: Remove any absolute positioning */
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+}
+
+/* Input elements */
+.wpProQuiz_questionInput {
+    margin-left: 8px !important;
+    flex-shrink: 0 !important;
+    position: relative !important;
+}
+
+/* Review elements */
+.wpProQuiz_reviewDiv,
+.wpProQuiz_reviewQuestion,
+.wpProQuiz_reviewButtons {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+}
+
+/* Progress elements */
+.wpProQuiz_progress,
+.course_progress,
+.course_progress_blue,
+.sending_progress_bar {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+/* Sidebar container fix */
+.quiz-sidebar {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+}
+
+/* Additional elements that need overflow hidden to eliminate scrollbars */
+h1.entry-title, 
+li.wpProQuiz_listItem {
+    overflow: hidden !important;
+}
+
+/* Fix excessive bottom spacing in rich media sidebar */
+.quiz-sidebar .rich-media-content {
+    margin-bottom: 20px !important;
+    padding-bottom: 10px !important;
+}
+
+.quiz-sidebar {
+    padding-bottom: 20px !important;
+}
+
+/* Override any LearnDash red styling on incorrect answers */
+.wpProQuiz_questionListItem.wpProQuiz_answerIncorrect label,
+.lilac-wrong-answer.wpProQuiz_answerIncorrect label {
+    background-color: #f8f9fa !important;
+    border-color: #e2e7ed !important;
+    color: #6c757d !important;
+}
+
+/* ====================================
+   ENFORCE HINT QUIZ STYLING (NEUTRAL)
+   ==================================== */
+
+/* Allow review legend for enforce hint quizzes but keep navigation restricted */
+body.enforceHint .wpProQuiz_reviewLegend {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Allow question numbers to be visible for enforce hint quizzes */
+body.enforceHint .wpProQuiz_reviewQuestion {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: none !important;
+    margin: 15px 0 !important;
+    padding: 0 !important;
+}
+
+body.enforceHint .wpProQuiz_reviewQuestion ol {
+    display: block !important;
+    list-style: none !important;
+    margin: 10px 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+}
+
+/* MAXIMUM SPECIFICITY - Override all LearnDash styles for enforce hint */
+body.enforceHint .learndash-wrapper .wpProQuiz_content .wpProQuiz_box li.wpProQuiz_reviewQuestionSolvedIncorrect,
+body.enforceHint .learndash-wrapper .wpProQuiz_content .wpProQuiz_box li.wpProQuiz_reviewQuestionSolvedCorrect,
+body.enforceHint .learndash-wrapper .wpProQuiz_content .wpProQuiz_box li.wpProQuiz_reviewQuestionSolved,
+body.enforceHint .learndash-wrapper .wpProQuiz_content .wpProQuiz_box li.wpProQuiz_reviewQuestionTarget,
+body.enforceHint .learndash-wrapper .wpProQuiz_content .wpProQuiz_reviewQuestion li.wpProQuiz_reviewQuestionSolvedIncorrect,
+body.enforceHint .learndash-wrapper .wpProQuiz_content .wpProQuiz_reviewQuestion li.wpProQuiz_reviewQuestionSolvedCorrect,
+body.enforceHint .learndash-wrapper .wpProQuiz_content .wpProQuiz_reviewQuestion li.wpProQuiz_reviewQuestionSolved,
+body.enforceHint .learndash-wrapper .wpProQuiz_content .wpProQuiz_reviewQuestion li.wpProQuiz_reviewQuestionTarget,
+body.enforceHint .learndash-wrapper .wpProQuiz_content .wpProQuiz_reviewDiv li.wpProQuiz_reviewQuestionSolvedIncorrect,
+body.enforceHint .learndash-wrapper .wpProQuiz_content .wpProQuiz_reviewDiv li.wpProQuiz_reviewQuestionSolvedCorrect,
+body.enforceHint .learndash-wrapper .wpProQuiz_content .wpProQuiz_reviewDiv li.wpProQuiz_reviewQuestionSolved,
+body.enforceHint .learndash-wrapper .wpProQuiz_content .wpProQuiz_reviewDiv li.wpProQuiz_reviewQuestionTarget,
+body.enforceHint .learndash-wrapper .wpProQuiz_content .wpProQuiz_reviewDiv li[class*="wpProQuiz_review"],
+body.enforceHint .learndash-wrapper .wpProQuiz_content .wpProQuiz_reviewDiv li,
+body.enforceHint .wpProQuiz_reviewQuestion li.wpProQuiz_reviewQuestionSolvedIncorrect,
+body.enforceHint .wpProQuiz_reviewQuestion li.wpProQuiz_reviewQuestionSolvedCorrect,
+body.enforceHint .wpProQuiz_reviewQuestion li.wpProQuiz_reviewQuestionSolved,
+body.enforceHint .wpProQuiz_reviewQuestion li.wpProQuiz_reviewQuestionTarget,
+body.enforceHint .wpProQuiz_reviewQuestion li[class*="wpProQuiz_review"],
+body.enforceHint .wpProQuiz_reviewQuestion li {
+    /* FORCE NEUTRAL STYLING - HIGHEST PRIORITY */
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 2px !important;
+    padding: 8px 12px !important;
+    border: 1px solid #ddd !important;
+    border-radius: 4px !important;
+    background-color: #f5f5f5 !important;
+    background: #f5f5f5 !important;
+    color: #777 !important;
+    font-size: 14px !important;
+    font-weight: normal !important;
+    pointer-events: none !important;
+    text-decoration: none !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    opacity: 0.9 !important;
+    cursor: default !important;
+    line-height: 1.2 !important;
+}
+
+/* ====================================
+   ENFORCE HINT QUIZ STYLING (GREEN AFTER PROGRESS)
+   Applies to solved items ONLY after leaving the question (not the current target)
+   ==================================== */
+body.enforceHint .learndash-wrapper .wpProQuiz_content .wpProQuiz_box li.wpProQuiz_reviewQuestionSolvedCorrect:not(.wpProQuiz_reviewQuestionTarget),
+body.enforceHint .learndash-wrapper .wpProQuiz_content .wpProQuiz_box li.wpProQuiz_reviewQuestionSolvedIncorrect:not(.wpProQuiz_reviewQuestionTarget),
+body.enforceHint .learndash-wrapper .wpProQuiz_content .wpProQuiz_reviewQuestion li.wpProQuiz_reviewQuestionSolvedCorrect:not(.wpProQuiz_reviewQuestionTarget),
+body.enforceHint .learndash-wrapper .wpProQuiz_content .wpProQuiz_reviewQuestion li.wpProQuiz_reviewQuestionSolvedIncorrect:not(.wpProQuiz_reviewQuestionTarget),
+body.enforceHint .learndash-wrapper .wpProQuiz_content .wpProQuiz_reviewDiv li.wpProQuiz_reviewQuestionSolvedCorrect:not(.wpProQuiz_reviewQuestionTarget),
+body.enforceHint .learndash-wrapper .wpProQuiz_content .wpProQuiz_reviewDiv li.wpProQuiz_reviewQuestionSolvedIncorrect:not(.wpProQuiz_reviewQuestionTarget),
+body.enforceHint .wpProQuiz_reviewQuestion li.wpProQuiz_reviewQuestionSolvedCorrect:not(.wpProQuiz_reviewQuestionTarget),
+body.enforceHint .wpProQuiz_reviewQuestion li.wpProQuiz_reviewQuestionSolvedIncorrect:not(.wpProQuiz_reviewQuestionTarget) {
+    background-color: #e8f5e9 !important; /* Light green */
+    background: #e8f5e9 !important;
+    border: 1px solid #4caf50 !important;
+    color: #2e7d32 !important;
+    opacity: 1 !important;
+    pointer-events: none !important;
+    cursor: default !important;
+}
+
+/* ====================================
+   NON-ENFORCED HINT QUIZ STYLING
+   ==================================== */
+
+/* Base style for all question numbers */
+body:not(.enforceHint) .wpProQuiz_reviewQuestion li {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    margin: 2px !important;
+    padding: 8px 12px !important;
+    border-radius: 4px !important;
+    font-size: 14px !important;
+    font-weight: normal !important;
+    transition: all 0.2s ease !important;
+    vertical-align: middle !important;
+    pointer-events: auto !important;
+    text-decoration: none !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    text-align: center !important;
+    line-height: 1.2 !important;
+}
+
+/* Unanswered state (default) */
+body:not(.enforceHint) .wpProQuiz_reviewQuestion li {
+    background-color: #f9f9f9 !important; /* Light Gray */
+    border: 1px solid #ccc !important;    /* Light Gray Border */
+    color: #333 !important;
+}
+
+/* Answered state */
+body:not(.enforceHint) .wpProQuiz_reviewQuestion li.wpProQuiz_reviewQuestionSolved,
+body:not(.enforceHint) .wpProQuiz_reviewQuestion li.wpProQuiz_reviewQuestionSolvedCorrect,
+body:not(.enforceHint) .wpProQuiz_reviewQuestion li.wpProQuiz_reviewQuestionSolvedIncorrect {
+    background-color: #e0e0e0 !important; /* Darker Gray */
+    border: 1px solid #999 !important;    /* Medium Gray Border */
+    color: #333 !important;
+}
+
+/* Current question indicator */
+body:not(.enforceHint) .wpProQuiz_reviewQuestion li.wpProQuiz_reviewQuestionTarget {
+    background-color: #d0d0d0 !important; /* Medium Gray */
+    border: 2px solid #666 !important;    /* Dark Gray Border */
+    font-weight: bold !important;
+    color: #333 !important;
+    padding: 7px 11px !important; /* Compensate for thicker border */
+}
+
+/* Hover effect for unanswered questions */
+body:not(.enforceHint) .wpProQuiz_reviewQuestion li:not(.wpProQuiz_reviewQuestionSolved):not(.wpProQuiz_reviewQuestionTarget):hover {
+    background-color: #f0f0f0 !important;
+    border-color: #aaa !important;
+}
+
+/* Active/Clicked state */
+body:not(.enforceHint) .wpProQuiz_reviewQuestion li:active {
+    transform: translateY(1px) !important;
+}
+
+/* Ensure the question number list is properly spaced */
+body:not(.enforceHint) .wpProQuiz_reviewQuestion ol {
+    margin: 10px 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+}
+
+/* Make sure the container has proper spacing */
+body:not(.enforceHint) .wpProQuiz_reviewQuestion {
+    margin: 15px 0 !important;
+    padding: 0 !important;
+}
